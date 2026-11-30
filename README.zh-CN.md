@@ -85,7 +85,7 @@ dsh plugin --profile desktop add /绝对/路径/dsh-session-file-cleanup
 
 ### 从 npm 安装
 
-仅在包已发布到 npm 之后可用（见 [PUBLISHING.md](PUBLISHING.md)）：
+仅在包已发布到 npm 之后可用：
 
 ```sh
 dsh plugin --profile desktop add @biste-wang/dsh-session-file-cleanup
@@ -207,7 +207,7 @@ npm run pack:check          # 查看 npm 会发布哪些文件
 | [`test/host.test.mjs`](test/host.test.mjs) | Host 测试 |
 
 改代码后的验证方式：改完源码 → 重启 DSH（Host 半）→ 硬刷新页面（Client 半）。
-发布步骤见 [PUBLISHING.md](PUBLISHING.md)。
+发布步骤由维护者本地保管，不随仓库发布。
 
 ## 兼容性
 

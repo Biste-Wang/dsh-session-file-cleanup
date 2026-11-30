@@ -23,3 +23,6 @@ desktop.ini
 .env
 .env.*
 *.local
+
+# Maintainer notes kept out of the published repository
+PUBLISHING.md

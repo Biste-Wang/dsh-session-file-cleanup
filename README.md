@@ -90,7 +90,7 @@ code you reviewed.
 
 ### From npm
 
-After the package is published to npm (see [PUBLISHING.md](PUBLISHING.md)):
+After the package is published to npm:
 
 ```sh
 dsh plugin --profile desktop add @biste-wang/dsh-session-file-cleanup
@@ -230,7 +230,7 @@ per-file failures.
 | [`test/host.test.mjs`](test/host.test.mjs) | Host tests |
 
 To try a change: edit the sources, restart DSH (Host half), hard-refresh the page (Client
-half). Publishing steps: [PUBLISHING.md](PUBLISHING.md).
+half). Release steps stay with the maintainer and are not part of the published tree.
 
 ## Compatibility
 
