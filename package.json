@@ -1,0 +1,71 @@
+{
+  "name": "@biste-wang/dsh-session-file-cleanup",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness plugin: pick the files a conversation produced and delete them together with the conversation, from one checkbox dialog in the session menu.",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "Biste-Wang",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "conversation",
+    "file-cleanup",
+    "delete-files",
+    "workspace",
+    "cordis"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "scripts": {
+    "test": "node test/host.test.mjs",
+    "check": "node --check index.js && node --check client.js && node test/host.test.mjs",
+    "pack:check": "npm pack --dry-run"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Biste-Wang/dsh-session-file-cleanup.git"
+  },
+  "homepage": "https://github.com/Biste-Wang/dsh-session-file-cleanup",
+  "bugs": {
+    "url": "https://github.com/Biste-Wang/dsh-session-file-cleanup/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  }
+}

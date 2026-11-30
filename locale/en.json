@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Conversation file cleanup",
+    "description": "Adds “Delete conversation…” to a conversation’s ⋯ menu in the sidebar. The dialog lists the files that conversation wrote or changed, with one checkbox per file and a Select all shortcut, then deletes the conversation and only the files you keep checked. With the Archive Manager plugin installed, its permanent session delete is used and the dialog says the conversation cannot be restored; otherwise DSH can only archive, so the conversation moves to the Archived filter and stays restorable. Deleting files is permanent. Files come from the conversation’s own log: file-tool writes, delivered files, and the per-turn changed-file records the Host keeps while the conversation is live, so a file created only by a shell command appears while that turn record lives in the running Host. Files outside the conversation’s writable boundary are listed but reported as not deleted. This bundle adds its own menu row; the built-in Archive action and Archive Manager’s own delete stay unchanged. Turn the bundle off in Plugins to restore the plain menu."
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: session-file-cleanup
+      name: '@biste-wang/dsh-session-file-cleanup'
+      config: {}

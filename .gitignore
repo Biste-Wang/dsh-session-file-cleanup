@@ -1,0 +1,25 @@
+# Dependencies (this bundle has none, but local checks may create node_modules)
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# Package artifacts
+*.tgz
+*.tar.gz
+
+# Test and coverage output
+coverage/
+*.tap
+test-results/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment
+.env
+.env.*
+*.local

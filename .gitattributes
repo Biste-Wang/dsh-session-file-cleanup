@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+*.svg text
+*.json text
+*.md text
+*.yml text
+*.mjs text
