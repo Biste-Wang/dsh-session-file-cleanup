@@ -26,20 +26,30 @@ Changing the name also means updating the install commands in `README.md`,
 
 ### 2. Push the repository
 
+This repository is published at
+`https://github.com/Biste-Wang/dsh-session-file-cleanup` (`main` plus tag `v1.0.0`). Re-running
+it, or pushing a fork, is one command per step:
+
 ```sh
 cd dsh-session-file-cleanup
-git remote add origin git@github.com:Biste-Wang/dsh-session-file-cleanup.git
+git remote add origin https://github.com/Biste-Wang/dsh-session-file-cleanup.git
 git push -u origin main
 git tag v1.0.0 && git push --tags
 ```
 
-The single commit already in this repository was authored as
-`DSH Session File Cleanup <noreply@users.noreply.github.com>`; to publish under your own
-identity before pushing:
+SSH (`git@github.com:Biste-Wang/dsh-session-file-cleanup.git`) works too once a key is
+registered on the account. The commit is authored by the local `user.name` / `user.email`; use
+`git commit --amend --reset-author --no-edit` to re-stamp it after changing those settings.
 
-```sh
-git commit --amend --reset-author --no-edit
-```
+#### When the push fails
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `Failed to connect to 127.0.0.1 port …` | A global `http.proxy` names a proxy that is not running | Start that proxy, or push with `git -c http.proxy= push …` |
+| `remote: Invalid username or token. Password authentication is not supported` | The stored GitHub credential expired | Clear it, then retry: `printf "protocol=https\nhost=github.com\n\n" \| git credential-manager erase`. GCM 2.1.x has no `github login` subcommand — the next push opens the browser sign-in by itself |
+| `Repository not found` | The remote repository does not exist, or the token cannot see it | Create an empty repository first, or check the token's `repo` scope |
+| `! [rejected] main -> main (fetch first)` | The new repository was created with a README or license file | `git pull --rebase origin main`, then push |
+| `couldn't create signal pipe, Win32 error 5` | A sandboxed shell forbids the pipes git's network helper needs | Push from a normal terminal, or grant that command full file access |
 
 ### 3. Verify before announcing
 
@@ -105,19 +115,29 @@ npm 包名必须**全小写**（npm 拒绝大写），所以作用域是 `@biste
 
 ### 2. 推送仓库
 
+本仓库已发布在 `https://github.com/Biste-Wang/dsh-session-file-cleanup`（`main` 分支 + 标签
+`v1.0.0`）。重发或推送 fork，每步一条命令：
+
 ```sh
 cd dsh-session-file-cleanup
-git remote add origin git@github.com:Biste-Wang/dsh-session-file-cleanup.git
+git remote add origin https://github.com/Biste-Wang/dsh-session-file-cleanup.git
 git push -u origin main
 git tag v1.0.0 && git push --tags
 ```
 
-仓库里那条提交的作者是 `DSH Session File Cleanup <noreply@users.noreply.github.com>`。
-想用自己的身份发布，推送前执行：
+在账号上登记过密钥后，SSH（`git@github.com:Biste-Wang/dsh-session-file-cleanup.git`）同样可用。
+提交作者取自本机 `user.name` / `user.email`；改完之后用
+`git commit --amend --reset-author --no-edit` 重写作者。
 
-```sh
-git commit --amend --reset-author --no-edit
-```
+#### 推送失败时
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| `Failed to connect to 127.0.0.1 port …` | 全局 `http.proxy` 指向了一个没在运行的代理 | 启动该代理，或改用 `git -c http.proxy= push …` |
+| `remote: Invalid username or token. Password authentication is not supported` | 存着的 GitHub 凭据已过期 | 先清掉再重试：`printf "protocol=https\nhost=github.com\n\n" \| git credential-manager erase`。GCM 2.1.x 没有 `github login` 子命令，下一次 push 会自己弹出浏览器登录 |
+| `Repository not found` | 远端仓库不存在，或 token 看不到它 | 先建空仓库，或检查 token 的 `repo` 权限 |
+| `! [rejected] main -> main (fetch first)` | 新建仓库时勾了 README 或 license | 先 `git pull --rebase origin main`，再推 |
+| `couldn't create signal pipe, Win32 error 5` | 沙箱 shell 禁止 git 网络辅助进程所需的管道 | 换普通终端推送，或给该命令完整文件权限 |
 
 ### 3. 发布前验证
 
