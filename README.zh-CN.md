@@ -46,7 +46,7 @@
 
 | | |
 |---|---|
-| DSH | `>=0.2.2-rc.1 <0.3.0-0`（通过 `engines.dsh` 声明） |
+| DSH | `^0.3.0-rc.2`（通过 `engines.dsh` 声明） |
 | Node | `>=20` |
 | 界面 | Web GUI（浏览器或 DSH 桌面端） |
 | 可选 | [`@michengai/dsh-archive-manager`](https://github.com/MichengAI/dsh-archive-manager)，用于永久删除对话 |
@@ -211,8 +211,8 @@ npm run pack:check          # 查看 npm 会发布哪些文件
 
 ## 兼容性
 
-已在 DSH `0.2.2-rc.5`（桌面端 profile）验证。bundle 声明
-`engines.dsh: >=0.2.2-rc.1 <0.3.0-0`，超出范围的 Host 会拒绝安装。它只依赖稳定的 Host 服务
+已在 DSH `0.3.0-rc.2`（桌面端 profile）验证。bundle 声明
+`engines.dsh: ^0.3.0-rc.2`，超出范围的 Host 会拒绝安装。它只依赖稳定的 Host 服务
 （`connection`、`sessionQuery`、`workspaceRegistry`、`fs`）与 Client 服务
 （`contextMenus`、`locale`、`slots`、`connection`）。
 

@@ -1,6 +1,6 @@
 {
   "name": "@biste-wang/dsh-session-file-cleanup",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DeepSeek Harness plugin: pick the files a conversation produced and delete them together with the conversation, from one checkbox dialog in the session menu.",
   "type": "module",
   "main": "index.js",
@@ -20,7 +20,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": "^0.3.0-rc.2"
   },
   "scripts": {
     "test": "node test/host.test.mjs",

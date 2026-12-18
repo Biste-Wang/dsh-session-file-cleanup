@@ -50,7 +50,7 @@ keep checked.
 
 | | |
 |---|---|
-| DSH | `>=0.2.2-rc.1 <0.3.0-0` (declared as `engines.dsh`) |
+| DSH | `^0.3.0-rc.2` (declared as `engines.dsh`) |
 | Node | `>=20` |
 | Surface | Web GUI (browser or DSH Desktop) |
 | Optional | [`@michengai/dsh-archive-manager`](https://github.com/MichengAI/dsh-archive-manager) for permanent conversation deletion |
@@ -234,8 +234,8 @@ half). Release steps stay with the maintainer and are not part of the published 
 
 ## Compatibility
 
-Tested with DSH `0.2.2-rc.5` (Desktop profile). The bundle declares
-`engines.dsh: >=0.2.2-rc.1 <0.3.0-0`; installation refuses a Host outside that range. It
+Tested with DSH `0.3.0-rc.2` (Desktop profile). The bundle declares
+`engines.dsh: ^0.3.0-rc.2`; installation refuses a Host outside that range. It
 depends only on stable Host services (`connection`, `sessionQuery`, `workspaceRegistry`,
 `fs`) and Client services (`contextMenus`, `locale`, `slots`, `connection`).
 

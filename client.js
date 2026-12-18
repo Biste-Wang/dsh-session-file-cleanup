@@ -85,7 +85,7 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.sfc-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.34);}
+.sfc-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.34);pointer-events:auto;}
 .sfc-dialog{display:flex;flex-direction:column;width:min(580px,100%);max-height:min(82vh,760px);box-sizing:border-box;border-radius:var(--dsw-radius-lg,12px);border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-overlay);color:var(--dsw-alias-label-primary);box-shadow:0 20px 52px rgba(0,0,0,.26);outline:none;}
 .sfc-head{padding:18px 20px 0;}
 .sfc-title{margin:0;font-size:15px;font-weight:600;line-height:22px;}
